@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 PET B1 Present Perfect Master Practice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --secondary: #10b981;
+            --secondary-light: #d1fae5;
+            --accent: #f59e0b;
+            --accent-light: #fef3c7;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            color: #fff;
+            padding: 1.25rem 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(37, 99, 235, 0.3);
+        }
+        .app-header h1 {
+            font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .app-header .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 4px;
+            padding: 0.75rem 1rem;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 80px;
+            z-index: 99;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            box-shadow: var(--shadow);
+        }
+        .tab-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-btn {
+            flex: 0 0 auto;
+            padding: 0.6rem 1.1rem;
+            border: 2px solid transparent;
+            background: #f1f5f9;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            white-space: nowrap;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tab-btn i {
+            font-size: 0.9rem;
+        }
+        .tab-btn:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.25rem;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeSlideIn 0.35s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .card-header {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-header i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Progress Bar */
+        .progress-wrap {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 10px;
+            margin: 0.75rem 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #10b981);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        .score-dashboard {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0.75rem 0;
+        }
+        .score-badge {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .score-badge.correct {
+            background: var(--secondary-light);
+            color: #065f46;
+        }
+        .score-badge.incorrect {
+            background: var(--danger-light);
+            color: #991b1b;
+        }
+
+        /* Quiz Styles */
+        .question-block {
+            background: #fafbfc;
+            border-radius: var(--radius-sm);
+            padding: 1.25rem;
+            margin: 1rem 0;
+            border-left: 4px solid #e2e8f0;
+            transition: var(--transition);
+        }
+        .question-block.correct-q {
+            border-left-color: #10b981;
+            background: #f0fdf6;
+        }
+        .question-block.incorrect-q {
+            border-left-color: #ef4444;
+            background: #fef5f5;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.7rem 1rem;
+            margin: 0.35rem 0;
+            border: 2px solid #e2e8f0;
+            background: #fff;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+        .option-btn.chosen-correct {
+            border-color: #10b981 !important;
+            background: #d1fae5 !important;
+            color: #065f46 !important;
+            font-weight: 700;
+        }
+        .option-btn.chosen-wrong {
+            border-color: #ef4444 !important;
+            background: #fee2e2 !important;
+            color: #991b1b !important;
+            font-weight: 700;
+        }
+        .option-btn.show-correct {
+            border-color: #10b981 !important;
+            background: #ecfdf5 !important;
+            color: #065f46 !important;
+        }
+        .explanation {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: none;
+        }
+        .explanation.show {
+            display: block;
+        }
+        .explanation.correct-exp {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .explanation.incorrect-exp {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.65rem 1.4rem;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+        .btn-secondary {
+            background: var(--secondary);
+            color: #fff;
+        }
+        .btn-secondary:hover {
+            background: #059669;
+        }
+        .btn-outline {
+            background: #fff;
+            border: 2px solid #cbd5e1;
+            color: #475569;
+        }
+        .btn-outline:hover {
+            border-color: #94a3b8;
+            background: #f8fafc;
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #1e293b;
+        }
+        .btn-accent:hover {
+            background: #d97706;
+            color: #fff;
+        }
+        .btn-sm {
+            padding: 0.4rem 0.9rem;
+            font-size: 0.8rem;
+            border-radius: 20px;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Vocabulary Cards */
+        .vocab-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.75rem 0;
+        }
+        .vocab-card {
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #475569;
+            transition: var(--transition);
+            cursor: default;
+        }
+        .vocab-card:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+            color: #1e40af;
+            transform: translateY(-1px);
+        }
+
+        /* Timer */
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+            color: var(--primary);
+        }
+        .timer-display.warning {
+            color: #ef4444;
+            animation: pulse 0.6s infinite;
+        }
+        @keyframes pulse {
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Notes */
+        .note-section {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .note-section h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+        .note-section h4 {
+            color: #334155;
+            margin: 0.6rem 0 0.3rem;
+            font-size: 0.95rem;
+        }
+        .highlight-box {
+            background: #fffbeb;
+            border-left: 4px solid var(--accent);
+            padding: 0.75rem 1rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        .turkish-note {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.6rem 1rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 0.4rem 0;
+            font-size: 0.85rem;
+            color: #1e40af;
+            font-style: italic;
+        }
+        table.comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+        table.comparison-table th,
+        table.comparison-table td {
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+        }
+        table.comparison-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: #1e40af;
+        }
+        .mistake-row {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin: 0.5rem 0;
+            flex-wrap: wrap;
+        }
+        .mistake-bad {
+            background: #fee2e2;
+            padding: 0.5rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #991b1b;
+            flex: 1;
+            min-width: 200px;
+            text-decoration: line-through;
+            text-decoration-color: #ef4444;
+        }
+        .mistake-good {
+            background: #d1fae5;
+            padding: 0.5rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #065f46;
+            flex: 1;
+            min-width: 200px;
+            font-weight: 600;
+        }
+
+        /* Modal / Certificate */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: popIn 0.4s ease;
+        }
+        @keyframes popIn {
+            from {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .certificate-icon {
+            font-size: 4rem;
+            color: var(--accent);
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            z-index: 250;
+            pointer-events: none;
+            animation: confettiFall 2.5s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-120px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* Print */
+        @media print {
+            body {
+                background: #fff;
+            }
+            .tab-nav,
+            .app-header,
+            .btn,
+            .progress-wrap,
+            .score-dashboard,
+            .modal-overlay,
+            #confetti-container,
+            .timer-display,
+            .vocab-grid,
+            button {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+            }
+            .card,
+            .note-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 0.75rem;
+            }
+            .card {
+                padding: 1rem;
+            }
+            .tab-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.75rem;
+                gap: 3px;
+            }
+            .tab-nav {
+                top: 68px;
+                padding: 0.5rem 0.6rem;
+                gap: 2px;
+            }
+            .app-header {
+                padding: 0.9rem 1rem;
+            }
+            .score-dashboard {
+                gap: 0.4rem;
+            }
+            .score-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.7rem;
+            }
+            .timer-display {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <h1>🎯 PET B1 Present Perfect Master Practice</h1>
+        <p class="subtitle">Cambridge B1 Preliminary Exam Preparation</p>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="grammar"><i class="fa-solid fa-pencil"></i> Grammar Practice</button>
+        <button class="tab-btn" data-tab="reading"><i class="fa-solid fa-book-open"></i> Reading Practice</button>
+        <button class="tab-btn" data-tab="speaking"><i class="fa-solid fa-comments"></i> Speaking Practice</button>
+        <button class="tab-btn" data-tab="notes"><i class="fa-solid fa-lightbulb"></i> Notes & Tips</button>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container" id="mainContainer">
+        <!-- TAB 1: Grammar Practice -->
+        <div class="tab-content active" id="tab-grammar">
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-chart-line"></i> Progress Dashboard</div>
+                <div class="progress-wrap"><div class="progress-fill" id="grammarProgressBar"></div></div>
+                <div class="score-dashboard">
+                    <span class="score-badge"><i class="fa-solid fa-check-circle"></i> Correct: <strong id="grammarCorrect">0</strong></span>
+                    <span class="score-badge"><i class="fa-solid fa-xmark-circle"></i> Incorrect: <strong id="grammarIncorrect">0</strong></span>
+                    <span class="score-badge"><i class="fa-solid fa-percent"></i> Score: <strong id="grammarPercent">0%</strong></span>
+                    <span class="score-badge"><i class="fa-solid fa-list-ol"></i> Done: <strong id="grammarDone">0</strong>/<span id="grammarTotalQ">0</span></span>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="resetGrammar()"><i class="fa-solid fa-rotate"></i> Reset Grammar</button>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-layer-group"></i> Exercise Type</div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-primary" onclick="switchExercise(0)">Form (V3)</button>
+                    <button class="btn btn-sm btn-outline" onclick="switchExercise(1)">For / Since</button>
+                    <button class="btn btn-sm btn-outline" onclick="switchExercise(2)">Ever/Never/Just/Already/Yet</button>
+                    <button class="btn btn-sm btn-outline" onclick="switchExercise(3)">Pres. Perfect vs Past Simple</button>
+                </div>
+            </div>
+            <div id="grammarQuestionsContainer"></div>
+            <div style="text-align:center;margin-top:1rem;">
+                <button class="btn btn-accent" id="grammarFinishBtn" onclick="finishGrammar()" style="display:none;"><i class="fa-solid fa-trophy"></i> Finish & See Results</button>
+            </div>
+            <div id="grammarFinalResult" style="display:none;" class="card"></div>
+        </div>
+
+        <!-- TAB 2: Reading Practice -->
+        <div class="tab-content" id="tab-reading">
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-book-open-reader"></i> Reading Comprehension</div>
+                <div class="score-dashboard">
+                    <span class="score-badge correct">Reading Score: <strong id="readingScore">0</strong></span>
+                    <span class="score-badge">Answered: <strong id="readingDone">0</strong>/<span id="readingTotal">0</span></span>
+                </div>
+                <div class="progress-wrap"><div class="progress-fill" id="readingProgressBar"></div></div>
+                <button class="btn btn-outline btn-sm" onclick="resetReading()"><i class="fa-solid fa-rotate"></i> Reset Reading</button>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+                <button class="btn btn-sm btn-primary" onclick="switchReading(0)">Reading 1: Travel</button>
+                <button class="btn btn-sm btn-outline" onclick="switchReading(1)">Reading 2: Technology</button>
+                <button class="btn btn-sm btn-outline" onclick="switchReading(2)">Reading 3: Health</button>
+            </div>
+            <div id="readingContainer"></div>
+        </div>
+
+        <!-- TAB 3: Speaking Practice -->
+        <div class="tab-content" id="tab-speaking">
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-microphone"></i> Speaking Practice</div>
+                <button class="btn btn-accent" onclick="randomSpeakingQuestion()"><i class="fa-solid fa-shuffle"></i> Random Question</button>
+                <span style="margin-left:0.5rem;">Timer:</span>
+                <button class="btn btn-sm btn-outline" onclick="startTimer(30)">30s</button>
+                <button class="btn btn-sm btn-outline" onclick="startTimer(60)">60s</button>
+                <button class="btn btn-sm btn-outline" onclick="startTimer(90)">90s</button>
+                <button class="btn btn-sm btn-outline" onclick="stopTimer()"><i class="fa-solid fa-stop"></i> Stop</button>
+                <div class="timer-display" id="speakingTimer">--</div>
+            </div>
+            <div id="speakingCard" class="card" style="display:none;">
+                <div class="card-header" id="speakingQuestionText"></div>
+                <div class="vocab-grid" id="speakingVocabGrid"></div>
+                <button class="btn btn-secondary btn-sm" onclick="revealSampleAnswer()"><i class="fa-solid fa-eye"></i> Reveal Sample Answer</button>
+                <div id="sampleAnswerBox" style="display:none;margin-top:0.75rem;padding:1rem;background:#f0fdf6;border-radius:var(--radius-sm);font-style:italic;"></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fa-solid fa-list"></i> All Speaking Questions (35)</div>
+                <div id="allSpeakingList" style="max-height:500px;overflow-y:auto;"></div>
+            </div>
+        </div>
+
+        <!-- TAB 4: Notes & Tips -->
+        <div class="tab-content" id="tab-notes">
+            <button class="btn btn-outline btn-sm" onclick="window.print()" style="margin-bottom:1rem;"><i class="fa-solid fa-print"></i> Print Notes</button>
+            <!-- Section 1 -->
+            <div class="note-section">
+                <h3>📘 Section 1: Present Perfect Structure</h3>
+                <p><strong>Positive:</strong> Subject + have/has + V3</p>
+                <p><strong>Negative:</strong> Subject + have/has + not + V3</p>
+                <p><strong>Question:</strong> Have/Has + Subject + V3?</p>
+                <p><strong>Examples:</strong> I have finished my work. / She has visited Italy.</p>
+                <div class="turkish-note">🇹🇷 V3 = Fiilin 3. hali (past participle). Düzenli fiillerde -ed eklenir: visit → visited. Düzensiz fiiller ezberlenmelidir: go → gone, eat → eaten.</div>
+            </div>
+            <!-- Section 2 -->
+            <div class="note-section">
+                <h3>📗 Section 2: When Do We Use Present Perfect?</h3>
+                <p><strong>1. Life Experiences</strong> – I have visited Italy. (Hayat tecrübeleri)</p>
+                <p><strong>2. Unfinished Time</strong> – I have read three books this week. (Bu hafta henüz bitmedi)</p>
+                <p><strong>3. Recent News</strong> – She has just arrived. (Az önce geldi)</p>
+                <p><strong>4. Results Now</strong> – I have lost my keys. (Şu an anahtarlarım kayıp)</p>
+                <div class="turkish-note">🇹🇷 Present Perfect, geçmişte başlayıp günümüze bağlantısı olan durumlar için kullanılır. Geçmişte tamamlanmış olaylar için Past Simple kullanılır.</div>
+            </div>
+            <!-- Section 3 -->
+            <div class="note-section">
+                <h3>📙 Section 3: Present Perfect vs Past Simple</h3>
+                <table class="comparison-table">
+                    <tr><th>Present Perfect</th><th>Past Simple</th></tr>
+                    <tr><td>No finished time (Have you ever been to London?)</td><td>Finished time (Did you go to London last year?)</td></tr>
+                    <tr><td>have/has + V3</td><td>V2 (past form)</td></tr>
+                    <tr><td>Unfinished / experience / result</td><td>Completed action at specific time</td></tr>
+                </table>
+                <div class="turkish-note">🇹🇷 Eğer cümlede belirli bir geçmiş zaman ifadesi varsa (yesterday, last week, in 2022) Past Simple kullanılır. Zaman belirtilmemişse veya "ever, never, just, already, yet" gibi kelimeler varsa Present Perfect kullanılır.</div>
+            </div>
+            <!-- Section 4 -->
+            <div class="note-section">
+                <h3>📕 Section 4: Common PET Mistakes (15+)</h3>
+                <div id="mistakesList"></div>
+                <div class="turkish-note">🇹🇷 Bu hatalar PET sınavında çok sık yapılır. Özellikle "yesterday, last week, in 2019" gibi ifadelerle Present Perfect KULLANILMAZ!</div>
+            </div>
+            <!-- Section 5 -->
+            <div class="note-section">
+                <h3>📓 Section 5: PET Exam Tips</h3>
+                <p><strong>🗣 Speaking Tips:</strong> Use Present Perfect to talk about experiences. "I have been to..." sounds more natural than "I went to..." when the time isn't specified.</p>
+                <p><strong>📖 Reading Tips:</strong> Look for time markers. If no specific past time is mentioned, the text likely uses Present Perfect.</p>
+                <p><strong>✍️ Grammar Tips:</strong> Memorize irregular V3 forms. Practice for/since区别. Remember: "Have you ever...?" is a classic PET question pattern.</p>
+                <p><strong>⏰ Time Management:</strong> Spend 1 minute per grammar question max. In reading, read questions first, then scan the text.</p>
+                <p><strong>📚 Vocabulary Building:</strong> Learn collocations: "have been to", "have never tried", "has just finished", "have already eaten".</p>
+                <div class="highlight-box">💡 <strong>Top Tip:</strong> In PET Writing, using Present Perfect correctly can boost your score significantly. Show the examiner you can use it naturally!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="modal-overlay" style="display:none;">
+        <div class="modal">
+            <div class="certificate-icon">🏆</div>
+            <h2>Congratulations!</h2>
+            <p>You have completed all sections of the PET B1 Present Perfect Master Practice!</p>
+            <p style="font-size:2rem;">🎉</p>
+            <p><strong>Keep practicing for your PET exam!</strong></p>
+            <button class="btn btn-primary" onclick="closeCertificate()">Thank you!</button>
+        </div>
+    </div>
+
+    <script>
+        // ============ DATA STORE ============
+
+        // --- Grammar Questions ---
+        const grammarExercises = [
+            // Type 0: Present Perfect Form (15 questions)
+            {
+                type: 'Present Perfect Form',
+                questions: [
+                    { q: 'She ______ (visit) London three times.',
+                        opts: ['visited', 'has visited', 'was visiting'], correct: 1,
+                        exp: 'Present Perfect is used for life experiences. "Three times" shows repetition up to now.' },
+                    { q: 'They ______ (finish) their homework already.',
+                        opts: ['have finished', 'finished', 'are finishing'], correct: 0,
+                        exp: '"Already" signals Present Perfect. Subject "they" takes "have".' },
+                    { q: 'He ______ (never / eat) sushi before.',
+                        opts: ['never ate', 'has never eaten', 'was never eating'], correct: 1,
+                        exp: '"Never" + Present Perfect for life experiences up to now.' },
+                    { q: 'We ______ (live) in this city since 2015.',
+                        opts: ['live', 'have lived', 'are living'], correct: 1,
+                        exp: '"Since 2015" indicates an action that started in the past and continues.' },
+                    { q: 'I ______ (not / see) that film yet.',
+                        opts: ['didn\'t see', 'haven\'t seen', 'wasn\'t seeing'], correct: 1,
+                        exp: '"Yet" at the end of a negative sentence requires Present Perfect.' },
+                    { q: '______ you ever ______ (be) to Paris?',
+                        opts: ['Did / be', 'Have / been', 'Are / being'], correct: 1,
+                        exp: '"Ever" in questions signals Present Perfect. V3 of "be" is "been".' },
+                    { q: 'My sister ______ (just / arrive) home.',
+                        opts: ['just arrived', 'has just arrived', 'was just arriving'], correct: 1,
+                        exp: '"Just" for very recent actions uses Present Perfect.' },
+                    { q: 'How long ______ you ______ (know) your best friend?',
+                        opts: ['do / know', 'have / known', 'did / know'], correct: 1,
+                        exp: '"How long" + Present Perfect for duration up to now.' },
+                    { q: 'She ______ (write) five emails this morning.',
+                        opts: ['has written', 'wrote', 'was writing'], correct: 0,
+                        exp: '"This morning" is unfinished time (if it\'s still morning), so Present Perfect.' },
+                    { q: 'They ______ (travel) to many countries.',
+                        opts: ['traveled', 'have traveled', 'are traveling'], correct: 1,
+                        exp: 'Life experience without specific time → Present Perfect.' },
+                    { q: 'I ______ (read) that book twice.',
+                        opts: ['read', 'have read', 'was reading'], correct: 1,
+                        exp: '"Twice" shows experience up to now → Present Perfect.' },
+                    { q: 'She ______ (not / call) me this week.',
+                        opts: ['didn\'t call', 'hasn\'t called', 'doesn\'t call'], correct: 1,
+                        exp: '"This week" is unfinished time → Present Perfect negative.' },
+                    { q: '______ he ______ (finish) his project?',
+                        opts: ['Did / finish', 'Has / finished', 'Is / finishing'], correct: 1,
+                        exp: 'Question about completion up to now → Present Perfect.' },
+                    { q: 'We ______ (be) friends for ten years.',
+                        opts: ['are', 'have been', 'were'], correct: 1,
+                        exp: '"For ten years" shows duration continuing to now.' },
+                    { q: 'The children ______ (grow) so much!',
+                        opts: ['grew', 'have grown', 'are growing'], correct: 1,
+                        exp: 'Result visible now from past action → Present Perfect.' },
+                ]
+            },
+            // Type 1: For / Since (15 questions)
+            {
+                type: 'For / Since',
+                questions: [
+                    { q: 'I\'ve lived here _____ 2018.', opts: ['for', 'since'], correct: 1,
+                        exp: '"Since" is used with a specific starting point in time (2018).' },
+                    { q: 'She has worked at this company _____ five years.', opts: ['for', 'since'], correct: 0,
+                        exp: '"For" is used with a duration/length of time (five years).' },
+                    { q: 'We\'ve known each other _____ we were children.', opts: ['for', 'since'], correct: 1,
+                        exp: '"Since" + clause with a starting point.' },
+                    { q: 'He hasn\'t eaten anything _____ breakfast.', opts: ['for', 'since'], correct: 1,
+                        exp: '"Since breakfast" = starting point (the time of breakfast).' },
+                    { q: 'They\'ve been married _____ over 20 years.', opts: ['for', 'since'], correct: 0,
+                        exp: '"For" + duration (over 20 years).' },
+                    { q: 'I\'ve had this phone _____ last summer.', opts: ['for', 'since'], correct: 1,
+                        exp: '"Since last summer" = specific starting point.' },
+                    { q: 'She\'s been studying English _____ three hours.', opts: ['for', 'since'], correct: 0,
+                        exp: '"For" + length of time (three hours).' },
+                    { q: 'We haven\'t seen each other _____ the party.', opts: ['for', 'since'], correct: 1,
+                        exp: '"Since the party" = starting point (the event).' },
+                    { q: 'Has he worked here _____ a long time?', opts: ['for', 'since'], correct: 0,
+                        exp: '"For a long time" = duration expression.' },
+                    { q: 'I\'ve felt much better _____ I started exercising.', opts: ['for', 'since'], correct: 1,
+                        exp: '"Since I started" = clause with starting point.' },
+                    { q: 'They\'ve lived in Ankara _____ six months.', opts: ['for', 'since'], correct: 0,
+                        exp: '"For six months" = duration.' },
+                    { q: 'She\'s been waiting _____ 9 o\'clock.', opts: ['for', 'since'], correct: 1,
+                        exp: '"Since 9 o\'clock" = specific time point.' },
+                    { q: 'We\'ve traveled together _____ years.', opts: ['for', 'since'], correct: 0,
+                        exp: '"For years" = duration (plural).' },
+                    { q: 'He\'s been sad _____ his dog ran away.', opts: ['for', 'since'], correct: 1,
+                        exp: '"Since" + event that started the situation.' },
+                    { q: 'I haven\'t had coffee _____ two days.', opts: ['for', 'since'], correct: 0,
+                        exp: '"For two days" = duration of time.' },
+                ]
+            },
+            // Type 2: Ever / Never / Just / Already / Yet (15 questions)
+            {
+                type: 'Ever / Never / Just / Already / Yet',
+                questions: [
+                    { q: 'Have you finished your homework _____?', opts: ['already', 'yet', 'just'], correct: 1,
+                        exp: '"Yet" is used at the end of questions about completion.' },
+                    { q: 'She has _____ visited five different countries.', opts: ['yet', 'ever', 'already'],
+                        correct: 2, exp: '"Already" for something completed earlier than expected.' },
+                    { q: 'I\'ve _____ been to Japan. Maybe one day!', opts: ['never', 'ever', 'just'], correct: 0,
+                        exp: '"Never" = at no time in my life up to now.' },
+                    { q: 'Have you _____ tried Indian food?', opts: ['never', 'ever', 'already'], correct: 1,
+                        exp: '"Ever" in questions = at any time in your life.' },
+                    { q: 'He\'s _____ arrived. His coat is still on!', opts: ['yet', 'already', 'just'], correct: 2,
+                        exp: '"Just" = a very short time ago.' },
+                    { q: 'We\'ve _____ seen that film twice this month.', opts: ['yet', 'already', 'ever'],
+                    correct: 1, exp: '"Already" emphasizes it happened sooner than expected.' },
+                    { q: 'This is the best pizza I\'ve _____ eaten!', opts: ['never', 'ever', 'just'], correct: 1,
+                        exp: '"Ever" in superlative sentences = in my entire life.' },
+                    { q: 'Don\'t worry – I\'ve _____ done the dishes.', opts: ['yet', 'already', 'never'], correct: 1,
+                        exp: '"Already" = the action is complete.' },
+                    { q: 'Has the postman been _____?', opts: ['already', 'just', 'yet'], correct: 2,
+                        exp: '"Yet" at the end of a question about something expected.' },
+                    { q: 'She\'s _____ heard the news. She looks shocked!', opts: ['just', 'yet', 'never'],
+                    correct: 0, exp: '"Just" = very recently, moments ago.' },
+                    { q: 'I haven\'t decided _____. I need more time.', opts: ['already', 'yet', 'just'], correct: 1,
+                        exp: '"Yet" in negative sentences = not up to now.' },
+                    { q: 'Have you _____ thought about studying abroad?', opts: ['never', 'ever', 'already'],
+                        correct: 1, exp: '"Ever" for life experience questions.' },
+                    { q: 'They\'ve _____ left. You just missed them!', opts: ['yet', 'already', 'just'], correct: 2,
+                        exp: '"Just" = moments ago.' },
+                    { q: 'I\'ve _____ understood this grammar point. It\'s clear now!', opts: ['never', 'finally',
+                            'yet'
+                        ], correct: 1, exp: '"Finally" (similar to already) = after a long time, now complete.' },
+                    { q: 'No thanks, I\'ve _____ eaten lunch.', opts: ['yet', 'already', 'ever'], correct: 1,
+                        exp: '"Already" = I ate earlier, so I\'m not hungry now.' },
+                ]
+            },
+            // Type 3: Present Perfect vs Past Simple (20 questions)
+            {
+                type: 'Present Perfect vs Past Simple',
+                questions: [
+                    { q: 'I ______ Paris in 2022.', opts: ['have visited', 'visited'], correct: 1,
+                        exp: '"In 2022" is a finished time → Past Simple.' },
+                    { q: 'I ______ never ______ sushi.', opts: ['have / tried', 'did / try'], correct: 0,
+                        exp: '"Never" + Present Perfect for life experience.' },
+                    { q: 'She ______ to the cinema last night.', opts: ['has gone', 'went'], correct: 1,
+                        exp: '"Last night" is finished time → Past Simple.' },
+                    { q: 'We ______ three tests this semester so far.', opts: ['have taken', 'took'], correct: 0,
+                        exp: '"So far" / "this semester" = unfinished time → Present Perfect.' },
+                    { q: '______ you ever ______ to a concert?', opts: ['Have / been', 'Did / go'], correct: 0,
+                        exp: '"Ever" signals Present Perfect for life experience.' },
+                    { q: 'He ______ his keys yesterday.', opts: ['has lost', 'lost'], correct: 1,
+                        exp: '"Yesterday" = finished time → Past Simple.' },
+                    { q: 'I ______ my homework yet.', opts: ['didn\'t finish', 'haven\'t finished'], correct: 1,
+                        exp: '"Yet" requires Present Perfect.' },
+                    { q: 'They ______ married in 2019.', opts: ['have got', 'got'], correct: 1,
+                        exp: '"In 2019" = specific finished time → Past Simple.' },
+                    { q: 'How long ______ you ______ here?', opts: ['have / lived', 'did / live'], correct: 0,
+                        exp: '"How long" for ongoing situation → Present Perfect.' },
+                    { q: 'She ______ just ______ the room.', opts: ['has / left', 'did / leave'], correct: 0,
+                        exp: '"Just" = recent action → Present Perfect.' },
+                    { q: 'I ______ breakfast at 7am this morning.', opts: ['have eaten', 'ate'], correct: 1,
+                        exp: '"At 7am" = specific finished time → Past Simple.' },
+                    { q: 'We ______ each other since primary school.', opts: ['have known', 'knew'], correct: 0,
+                        exp: '"Since primary school" = ongoing → Present Perfect.' },
+                    { q: '______ you ______ the match last weekend?', opts: ['Have / seen', 'Did / see'], correct: 1,
+                        exp: '"Last weekend" = finished time → Past Simple.' },
+                    { q: 'I ______ to Turkey twice in my life.', opts: ['have been', 'went'], correct: 0,
+                        exp: 'Life experience without specific time → Present Perfect.' },
+                    { q: 'She ______ already ______ her project.', opts: ['has / submitted', 'did / submit'],
+                    correct: 0, exp: '"Already" → Present Perfect.' },
+                    { q: 'My parents ______ in 1995.', opts: ['have met', 'met'], correct: 1,
+                        exp: '"In 1995" = finished time → Past Simple.' },
+                    { q: 'I ______ that film. I watched it last week.', opts: ['have seen', 'saw'], correct: 0,
+                        exp: 'The result is relevant now (I know the film) → Present Perfect. But "last week" alone would be Past Simple. Here the emphasis is on the experience.' },
+                    { q: 'He ______ to the doctor yesterday afternoon.', opts: ['has gone', 'went'], correct: 1,
+                        exp: '"Yesterday afternoon" = finished time → Past Simple.' },
+                    { q: 'We ______ in this house for over a decade.', opts: ['have lived', 'lived'], correct: 0,
+                        exp: '"For over a decade" = duration continuing to now → Present Perfect.' },
+                    { q: '______ you ever ______ to Antalya?', opts: ['Have / been', 'Did / go'], correct: 0,
+                        exp: '"Ever" → Present Perfect for experience.' },
+                ]
+            }
+        ];
+
+        // --- Reading Texts ---
+        const readingTexts = [{
+            title: 'Reading 1: A Travel Experience',
+            text: `Emma has always loved travelling. She <strong>has visited</strong> over fifteen countries so far. Last summer, she <strong>went</strong> to Spain and she <strong>has just</strong> returned from a trip to Japan. "I <strong>have never</strong> seen such beautiful temples before," she said. Emma <strong>has been</strong> to Italy three times, and she <strong>has tried</strong> many different types of pasta there. She <strong>has already</strong> started planning her next adventure. Her friends say she <strong>has lived</strong> a very exciting life. Emma <strong>hasn't</strong> decided where to go next, but she <strong>has</strong> always wanted to visit South America. "I <strong>have</strong> learned so much from my travels," she explains. "Each journey <strong>has</strong> taught me something new about the world."`,
+            words: 190,
+            questions: [
+                { q: 'What has Emma recently done?', opts: ['Moved house', 'Started a new job',
+                        'Returned from Japan', 'Bought a car'
+                    ], correct: 2, type: 'multiple' },
+                { q: 'How many times has Emma been to Italy?', opts: ['Once', 'Twice', 'Three times',
+                    'Never'], correct: 2, type: 'multiple' },
+                { q: 'Emma has never seen beautiful temples. (True/False)', opts: ['True', 'False'],
+                    correct: 1, type: 'tf' },
+                { q: 'Emma has already planned her next trip completely. (True/False)', opts: ['True',
+                        'False'
+                    ], correct: 1, type: 'tf' },
+                { q: 'Where has Emma always wanted to visit?', opts: ['Africa', 'South America',
+                        'Australia', 'Asia'
+                    ], correct: 1, type: 'multiple' },
+            ]
+        }, {
+            title: 'Reading 2: Technology and Daily Life',
+            text: `Technology <strong>has changed</strong> our lives dramatically. In recent years, smartphones <strong>have become</strong> essential for most people. Mark, a teacher, says he <strong>has used</strong> educational apps for over five years. "I <strong>have never</strong> imagined teaching could be so interactive," he admits. His students <strong>have already</strong> completed three online projects this term. Many people <strong>have</strong> started working remotely, and this trend <strong>has</strong> continued to grow. "I <strong>have just</strong> downloaded a new app for language learning," says Maria, a student. She <strong>has tried</strong> several apps, but this one <strong>has</strong> become her favourite. Technology <strong>hasn't</strong> solved every problem, but it <strong>has</strong> made communication easier than ever before.`,
+            words: 185,
+            questions: [
+                { q: 'What has Mark used for over five years?', opts: ['Social media', 'Educational apps',
+                        'Video games', 'Email'
+                    ], correct: 1, type: 'multiple' },
+                { q: 'Maria has just downloaded a language learning app. (True/False)', opts: ['True',
+                    'False'], correct: 0, type: 'tf' },
+                { q: 'How many online projects have the students completed this term?', opts: ['One', 'Two',
+                        'Three', 'Four'
+                    ], correct: 2, type: 'multiple' },
+                { q: 'Technology has solved every problem. (True/False)', opts: ['True', 'False'],
+                    correct: 1, type: 'tf' },
+                { q: 'According to the text, what has technology made easier?', opts: ['Cooking',
+                        'Communication', 'Driving', 'Gardening'
+                    ], correct: 1, type: 'multiple' },
+            ]
+        }, {
+            title: 'Reading 3: A Healthy Lifestyle',
+            text: `Sarah <strong>has</strong> always been interested in fitness. She <strong>has tried</strong> many different sports, including yoga, swimming, and cycling. "I <strong>have never</strong> felt better in my life," she says. Over the past year, she <strong>has</strong> lost ten kilograms and <strong>has</strong> gained more energy. Her doctor <strong>has</strong> told her that her health <strong>has improved</strong> significantly. Sarah <strong>has just</strong> completed her first marathon, which <strong>has</strong> been her biggest achievement. She <strong>has already</strong> signed up for another race. "I <strong>have</strong> learned that consistency is key," she explains. Her friends <strong>have</strong> noticed the positive changes and some <strong>have</strong> started exercising too.`,
+            words: 170,
+            questions: [
+                { q: 'What has Sarah just completed?', opts: ['A yoga class', 'Her first marathon',
+                        'A swimming competition', 'A cycling race'
+                    ], correct: 1, type: 'multiple' },
+                { q: 'Sarah has never felt better in her life. (True/False)', opts: ['True', 'False'],
+                    correct: 0, type: 'tf' },
+                { q: 'How much weight has Sarah lost?', opts: ['5 kg', '8 kg', '10 kg', '15 kg'],
+                    correct: 2, type: 'multiple' },
+                { q: 'Sarah has already signed up for another race. (True/False)', opts: ['True', 'False'],
+                    correct: 0, type: 'tf' },
+                { q: 'What has Sarah learned according to the text?', opts: ['Speed is important',
+                        'Consistency is key', 'Diet is everything', 'Rest is essential'
+                    ], correct: 1, type: 'multiple' },
+            ]
+        }];
+
+        // --- Speaking Questions (35) ---
+        const speakingQuestions = [
+            { q: 'Have you ever visited another country?',
+                vocab: ['destination', 'journey', 'abroad', 'experience', 'culture'],
+                sample: 'Yes, I have. I visited Germany two years ago. It was an amazing experience because I learned about a new culture and tried delicious food. The journey was long but definitely worth it.' },
+            { q: 'Have you ever learned a new skill by yourself?',
+                vocab: ['improve', 'practice', 'challenge', 'independent', 'achievement'],
+                sample: 'Yes, I have. I learned how to cook by watching videos online. It was challenging at first, but with practice, I improved a lot. It felt like a real achievement.' },
+            { q: 'Have you ever helped someone solve a problem?',
+                vocab: ['solution', 'support', 'advice', 'responsibility', 'cooperate'],
+                sample: 'Yes, I have. I helped my friend with a difficult maths problem. We cooperated and found a solution together. It felt good to offer support.' },
+            { q: 'Have you ever tried a food you didn\'t like at first?',
+                vocab: ['taste', 'flavour', 'unusual', 'acquired', 'surprising'],
+                sample: 'Yes, I have tried sushi. At first, the flavour was unusual, but now I love it. It\'s surprising how your taste can change over time.' },
+            { q: 'Have you ever been on a long journey by train?',
+                vocab: ['scenery', 'comfortable', 'departure', 'arrival', 'relaxing'],
+                sample: 'Yes, I have. I took a train from Ankara to Istanbul. The scenery was beautiful and the journey was very relaxing. I arrived feeling refreshed.' },
+            { q: 'Have you ever met a famous person?',
+                vocab: ['celebrity', 'encounter', 'exciting', 'autograph', 'memory'],
+                sample: 'No, I haven\'t met a famous person yet, but I would love to. I think it would be an exciting encounter and a wonderful memory to keep.' },
+            { q: 'Have you ever participated in a competition?',
+                vocab: ['contest', 'prepare', 'nervous', 'result', 'proud'],
+                sample: 'Yes, I have. I took part in a spelling contest at school. I was very nervous, but I prepared well. I didn\'t win, but I felt proud of my effort.' },
+            { q: 'Have you ever forgotten something really important?',
+                vocab: ['memory', 'remind', 'panic', 'fortunately', 'realise'],
+                sample: 'Yes, I have. I once forgot my passport on the way to the airport. I panicked, but fortunately, I realised in time and went back to get it.' },
+            { q: 'Have you ever lived in a different city?',
+                vocab: ['relocate', 'adapt', 'neighbourhood', 'homesick', 'settle'],
+                sample: 'No, I haven\'t lived in a different city, but I have visited several. I think it would be interesting to relocate and adapt to a new neighbourhood.' },
+            { q: 'Have you ever done volunteer work?',
+                vocab: ['community', 'charity', 'contribute', 'rewarding', 'helpful'],
+                sample: 'Yes, I have. I volunteered at a local charity shop. It was a rewarding experience because I could contribute to my community and meet helpful people.' },
+            { q: 'Have you ever received a surprising gift?',
+                vocab: ['present', 'unexpected', 'grateful', 'thoughtful', 'delight'],
+                sample: 'Yes, I have. My friend gave me a book I had wanted for months. It was completely unexpected and I felt very grateful for such a thoughtful present.' },
+            { q: 'Have you ever stayed up all night?',
+                vocab: ['midnight', 'exhausted', 'energy', 'concentrate', 'reason'],
+                sample: 'Yes, I have. I stayed up all night studying for an exam. By morning, I was exhausted and couldn\'t concentrate well. I learned my lesson!' },
+            { q: 'Have you ever taken a photo that you really love?',
+                vocab: ['capture', 'moment', 'landscape', 'memory', 'special'],
+                sample: 'Yes, I have. I captured a beautiful sunset at the beach. That photo reminds me of a special moment and the amazing landscape.' },
+            { q: 'Have you ever made a new friend in an unexpected way?',
+                vocab: ['stranger', 'conversation', 'common', 'connection', 'friendship'],
+                sample: 'Yes, I have. I started a conversation with a stranger at a café, and we discovered we had many common interests. That connection turned into a great friendship.' },
+            { q: 'Have you ever been to a concert or music festival?',
+                vocab: ['performance', 'atmosphere', 'crowd', 'live', 'unforgettable'],
+                sample: 'Yes, I have been to a live concert. The atmosphere was electric, and the crowd was so energetic. It was an unforgettable performance.' },
+            { q: 'Have you ever tried an extreme sport?',
+                vocab: ['adventurous', 'risk', 'thrill', 'safety', 'courage'],
+                sample: 'No, I haven\'t tried an extreme sport. I\'m not very adventurous when it comes to risk, but I admire people who have the courage to try things like skydiving.' },
+            { q: 'Have you ever cooked a meal for a large group?',
+                vocab: ['recipe', 'ingredients', 'prepare', 'serve', 'delicious'],
+                sample: 'Yes, I have. I cooked pasta for ten friends. I followed a recipe carefully, prepared all the ingredients in advance, and everyone said it was delicious.' },
+            { q: 'Have you ever received an award or prize?',
+                vocab: ['achievement', 'recognise', 'ceremony', 'honour', 'celebrate'],
+                sample: 'Yes, I received a prize for a painting competition. It was an honour to be recognised, and my family helped me celebrate the achievement.' },
+            { q: 'Have you ever had to speak in public?',
+                vocab: ['presentation', 'audience', 'nervous', 'confident', 'prepare'],
+                sample: 'Yes, I have given a presentation at school. I was very nervous facing the audience, but I prepared well and felt more confident as I spoke.' },
+            { q: 'Have you ever changed a habit successfully?',
+                vocab: ['routine', 'discipline', 'gradually', 'improvement', 'proud'],
+                sample: 'Yes, I have. I stopped eating too much sugar. It took discipline, but gradually, I noticed an improvement in my health and felt proud of myself.' },
+            { q: 'Have you ever bought something online that wasn\'t what you expected?',
+                vocab: ['order', 'delivery', 'disappointed', 'return', 'refund'],
+                sample: 'Yes, I have. I ordered a jacket online, but when the delivery arrived, it was the wrong size. I was disappointed, but I returned it and got a refund.' },
+            { q: 'Have you ever been lost in a city?',
+                vocab: ['direction', 'map', 'confused', 'ask', 'eventually'],
+                sample: 'Yes, I have been lost in a big city before. I felt confused, but I asked a local for directions and eventually found my way back to the hotel.' },
+            { q: 'Have you ever planted something and watched it grow?',
+                vocab: ['seed', 'water', 'patience', 'bloom', 'satisfying'],
+                sample: 'Yes, I have planted flowers in my garden. It required patience to water them daily, but watching them bloom was incredibly satisfying.' },
+            { q: 'Have you ever done something kind for a stranger?',
+                vocab: ['gesture', 'appreciate', 'smile', 'generous', 'kindness'],
+                sample: 'Yes, I have. I helped an elderly person carry their shopping bags. It was a small gesture, but they smiled and seemed to appreciate the kindness.' },
+            { q: 'Have you ever visited a museum or art gallery?',
+                vocab: ['exhibition', 'painting', 'history', 'fascinating', 'learn'],
+                sample: 'Yes, I have visited several museums. The exhibitions are always fascinating, and I love learning about history through paintings and artefacts.' },
+            { q: 'Have you ever written a story or poem?',
+                vocab: ['creative', 'imagination', 'express', 'character', 'inspiring'],
+                sample: 'Yes, I have written a short story. It was a creative way to express my imagination, and developing the characters was an inspiring process.' },
+            { q: 'Have you ever had a pet?',
+                vocab: ['companion', 'loyal', 'care', 'responsibility', 'affection'],
+                sample: 'Yes, I have a cat. She is a wonderful companion and very loyal. Taking care of her is a big responsibility, but her affection makes it all worthwhile.' },
+            { q: 'Have you ever attended a wedding?',
+                vocab: ['ceremony', 'celebration', 'tradition', 'joyful', 'gathering'],
+                sample: 'Yes, I have attended my cousin\'s wedding. The ceremony was beautiful, and the celebration was joyful. It was a lovely gathering of family and friends.' },
+            { q: 'Have you ever tried to fix something broken?',
+                vocab: ['repair', 'tool', 'instruction', 'successful', 'useful'],
+                sample: 'Yes, I have tried to fix my bicycle. I used some tools and followed online instructions. I wasn\'t completely successful, but I learned a useful skill.' },
+            { q: 'Have you ever been to a beach at sunrise?',
+                vocab: ['peaceful', 'horizon', 'breathtaking', 'calm', 'reflect'],
+                sample: 'Yes, I have. Watching the sunrise at the beach was breathtaking. The horizon looked amazing, and it was a peaceful moment to reflect on life.' },
+            { q: 'Have you ever made a video and shared it online?',
+                vocab: ['record', 'edit', 'upload', 'reaction', 'creative'],
+                sample: 'Yes, I have made a short video about my travels. I edited it carefully and uploaded it. The positive reactions from friends encouraged me to be more creative.' },
+            { q: 'Have you ever read a book in one day?',
+                vocab: ['novel', 'engaging', 'page', 'couldn\'t stop', 'absorbed'],
+                sample: 'Yes, I have. I read an engaging novel that I couldn\'t stop reading. I was so absorbed in the story that I finished all 300 pages in one day.' },
+            { q: 'Have you ever missed an important event?',
+                vocab: ['regret', 'unfortunately', 'circumstance', 'apologise', 'disappointed'],
+                sample: 'Yes, unfortunately, I missed my friend\'s birthday party due to an illness. I felt disappointed and apologised afterwards. I still regret not being there.' },
+            { q: 'Have you ever done something that scared you?',
+                vocab: ['fear', 'overcome', 'brave', 'challenge', 'afterwards'],
+                sample: 'Yes, I have. I went on a roller coaster even though I was terrified. Overcoming that fear made me feel brave, and afterwards, I actually enjoyed it.' },
+            { q: 'Have you ever discovered something by accident?',
+                vocab: ['unexpected', 'discover', 'curious', 'fortunate', 'surprise'],
+                sample: 'Yes, I have. I discovered a lovely little café while walking around the city. It was a fortunate accident and a very pleasant surprise.' },
+        ];
+
+        // --- Common Mistakes ---
+        const commonMistakes = [
+            { bad: 'I have seen him yesterday.', good: 'I saw him yesterday.' },
+            { bad: 'Did you ever visit Paris?', good: 'Have you ever visited Paris?' },
+            { bad: 'She has went to London.', good: 'She has gone to London.' },
+            { bad: 'We have lived here since 5 years.', good: 'We have lived here for 5 years.' },
+            { bad: 'He has arrived last week.', good: 'He arrived last week.' },
+            { bad: 'I didn\'t finish my homework yet.', good: 'I haven\'t finished my homework yet.' },
+            { bad: 'Have you been to the cinema last night?', good: 'Did you go to the cinema last night?' },
+            { bad: 'They have bought a new car yesterday.', good: 'They bought a new car yesterday.' },
+            { bad: 'She never has tried coffee.', good: 'She has never tried coffee.' },
+            { bad: 'I have already saw that film.', good: 'I have already seen that film.' },
+            { bad: 'Has he went to the doctor?', good: 'Has he gone to the doctor?' },
+            { bad: 'We are friends since 2010.', good: 'We have been friends since 2010.' },
+            { bad: 'Did you ever eat Korean food?', good: 'Have you ever eaten Korean food?' },
+            { bad: 'I have visited my grandmother every weekend last year.',
+                good: 'I visited my grandmother every weekend last year.' },
+            { bad: 'She has born in 2005.', good: 'She was born in 2005.' },
+            { bad: 'They have been to the park yesterday.', good: 'They went to the park yesterday.' },
+        ];
+
+        // ============ STATE MANAGEMENT ============
+        let state = {
+            currentExercise: 0,
+            currentReading: 0,
+            grammarAnswers: {}, // {exerciseIndex: {questionIndex: {chosen, correct}}}
+            readingAnswers: {}, // {readingIndex: {questionIndex: {chosen, correct}}}
+            grammarFinished: false,
+            readingFinished: [false, false, false],
+            allGrammarDone: false,
+            allReadingDone: false,
+            speakingTimerInterval: null,
+            speakingTimerSeconds: 0,
+            certificateShown: false,
+        };
+
+        // Load from localStorage
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('pet-present-perfect-state');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                    if (state.speakingTimerInterval) state.speakingTimerInterval = null;
+                }
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try {
+                const toSave = { ...state };
+                toSave.speakingTimerInterval = null;
+                localStorage.setItem('pet-present-perfect-state', JSON.stringify(toSave));
+            } catch (e) {}
+        }
+
+        // ============ TAB SWITCHING ============
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove(
+                'active'));
+                btn.classList.add('active');
+                const tabId = btn.dataset.tab;
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove(
+                    'active'));
+                document.getElementById('tab-' + tabId).classList.add('active');
+                if (tabId === 'grammar') renderGrammar();
+                if (tabId === 'reading') renderReading();
+                if (tabId === 'speaking') renderSpeaking();
+                if (tabId === 'notes') renderNotes();
+            });
+        });
+
+        // ============ GRAMMAR TAB ============
+        function switchExercise(index) {
+            state.currentExercise = index;
+            const btns = document.querySelectorAll('#tab-grammar .card:nth-child(2) .btn');
+            btns.forEach((b, i) => {
+                b.className = i === index ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+            });
+            renderGrammar();
+        }
+
+        function renderGrammar() {
+            const container = document.getElementById('grammarQuestionsContainer');
+            const exData = grammarExercises[state.currentExercise];
+            let html = `<div class="card"><div class="card-header"><i class="fa-solid fa-question-circle"></i> ${exData.type} (${exData.questions.length} questions)</div>`;
+
+            exData.questions.forEach((q, qi) => {
+                const ans = state.grammarAnswers[state.currentExercise]?.[qi];
+                const answered = ans !== undefined;
+                const isCorrect = answered && ans.chosen === ans.correct;
+                const blockClass = answered ? (isCorrect ? 'correct-q' : 'incorrect-q') : '';
+                html += `<div class="question-block ${blockClass}" id="gq-${state.currentExercise}-${qi}">`;
+                html += `<p class="question-text">${qi + 1}. ${q.q}</p>`;
+                q.opts.forEach((opt, oi) => {
+                    let btnClass = 'option-btn';
+                    if (answered) {
+                        if (oi === ans.correct && oi === ans.chosen) btnClass += ' chosen-correct';
+                        else if (oi === ans.chosen && oi !== ans.correct) btnClass +=
+                            ' chosen-wrong';
+                        else if (oi === ans.correct) btnClass += ' show-correct';
+                    }
+                    html +=
+                        `<button class="${btnClass}" ${answered ? 'disabled' : ''} onclick="answerGrammar(${state.currentExercise}, ${qi}, ${oi})">${String.fromCharCode(97+oi)}) ${opt}</button>`;
+                });
+                if (answered) {
+                    const expClass = isCorrect ? 'correct-exp' : 'incorrect-exp';
+                    html +=
+                        `<div class="explanation show ${expClass}">${isCorrect ? '✅' : '❌'} ${q.exp}</div>`;
+                }
+                html += `</div>`;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+            updateGrammarDashboard();
+            document.getElementById('grammarFinishBtn').style.display =
+                allGrammarQuestionsAnswered() ? 'inline-block' : 'none';
+        }
+
+        function answerGrammar(exIdx, qIdx, chosen) {
+            if (!state.grammarAnswers[exIdx]) state.grammarAnswers[exIdx] = {};
+            const correct = grammarExercises[exIdx].questions[qIdx].correct;
+            state.grammarAnswers[exIdx][qIdx] = { chosen, correct };
+            saveState();
+            renderGrammar();
+            checkAllSectionsCompleted();
+        }
+
+        function allGrammarQuestionsAnswered() {
+            let totalQ = 0;
+            let answeredQ = 0;
+            grammarExercises.forEach((ex, exIdx) => {
+                ex.questions.forEach((q, qIdx) => {
+                    totalQ++;
+                    if (state.grammarAnswers[exIdx]?.[qIdx] !== undefined) answeredQ++;
+                });
+            });
+            document.getElementById('grammarTotalQ').textContent = totalQ;
+            return totalQ > 0 && answeredQ >= totalQ;
+        }
+
+        function updateGrammarDashboard() {
+            let totalCorrect = 0;
+            let totalAnswered = 0;
+            let totalQ = 0;
+            grammarExercises.forEach((ex, exIdx) => {
+                ex.questions.forEach((q, qIdx) => {
+                    totalQ++;
+                    const ans = state.grammarAnswers[exIdx]?.[qIdx];
+                    if (ans !== undefined) {
+                        totalAnswered++;
+                        if (ans.chosen === ans.correct) totalCorrect++;
+                    }
+                });
+            });
+            document.getElementById('grammarCorrect').textContent = totalCorrect;
+            document.getElementById('grammarIncorrect').textContent = totalAnswered - totalCorrect;
+            document.getElementById('grammarPercent').textContent = totalAnswered > 0 ? Math.round(
+                totalCorrect / totalAnswered * 100) + '%' : '0%';
+            document.getElementById('grammarDone').textContent = totalAnswered;
+            document.getElementById('grammarTotalQ').textContent = totalQ;
+            const progressBar = document.getElementById('grammarProgressBar');
+            progressBar.style.width = totalQ > 0 ? (totalAnswered / totalQ * 100) + '%' : '0%';
+            document.getElementById('grammarFinishBtn').style.display = allGrammarQuestionsAnswered() ?
+                'inline-block' : 'none';
+        }
+
+        function finishGrammar() {
+            let totalCorrect = 0;
+            let totalAnswered = 0;
+            let totalQ = 0;
+            grammarExercises.forEach((ex, exIdx) => {
+                ex.questions.forEach((q, qIdx) => {
+                    totalQ++;
+                    const ans = state.grammarAnswers[exIdx]?.[qIdx];
+                    if (ans !== undefined) {
+                        totalAnswered++;
+                        if (ans.chosen === ans.correct) totalCorrect++;
+                    }
+                });
+            });
+            const pct = totalAnswered > 0 ? Math.round(totalCorrect / totalAnswered * 100) : 0;
+            const resultDiv = document.getElementById('grammarFinalResult');
+            resultDiv.style.display = 'block';
+            let msg = '';
+            let icon = '';
+            if (pct >= 80) { msg =
+                    'Excellent! You are ready for the PET exam! Keep up the great work! 🏆';
+                icon = '🌟';
+                launchConfetti(); } else if (pct >= 60) { msg =
+                    'Good job! You\'re on the right track. Review the mistakes and try again! 👍';
+                icon = '😊'; } else { msg =
+                    'Keep practicing! Every mistake is a learning opportunity. You can do it! 💪';
+                icon = '📚'; }
+            resultDiv.innerHTML = `
+            <div class="card-header">${icon} Grammar Results</div>
+            <p style="font-size:1.3rem;font-weight:700;">Score: ${totalCorrect}/${totalAnswered} (${pct}%)</p>
+            <p>${msg}</p>
+            <p style="color:#64748b;font-size:0.9rem;">Total questions available: ${totalQ}. You answered: ${totalAnswered}.</p>
+            <div class="turkish-note">🇹🇷 Present Perfect = Geçmişte başlayıp günümüze bağlantısı olan durumlar. Past Simple = Geçmişte tamamlanmış olaylar. Zaman ifadesine dikkat edin!</div>
+          `;
+            state.allGrammarDone = pct >= 60;
+            saveState();
+            checkAllSectionsCompleted();
+        }
+
+        function resetGrammar() {
+            state.grammarAnswers = {};
+            state.allGrammarDone = false;
+            state.grammarFinished = false;
+            document.getElementById('grammarFinalResult').style.display = 'none';
+            document.getElementById('grammarFinalResult').innerHTML = '';
+            saveState();
+            renderGrammar();
+        }
+
+        // ============ READING TAB ============
+        function switchReading(index) {
+            state.currentReading = index;
+            const btns = document.querySelectorAll('#tab-reading > div:nth-child(2) .btn');
+            btns.forEach((b, i) => {
+                b.className = i === index ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+            });
+            renderReading();
+        }
+
+        function renderReading() {
+            const container = document.getElementById('readingContainer');
+            const rData = readingTexts[state.currentReading];
+            let html = `<div class="card"><div class="card-header"><i class="fa-solid fa-newspaper"></i> ${rData.title}</div>`;
+            html +=
+                `<div style="background:#fafbfc;padding:1.25rem;border-radius:var(--radius-sm);line-height:1.8;font-size:0.95rem;margin-bottom:1rem;">${rData.text}</div>`;
+            html += `<p style="color:#64748b;font-size:0.85rem;">📝 Comprehension Questions (${rData.questions.length} questions)</p>`;
+            rData.questions.forEach((q, qi) => {
+                const ans = state.readingAnswers[state.currentReading]?.[qi];
+                const answered = ans !== undefined;
+                const isCorrect = answered && ans.chosen === ans.correct;
+                const blockClass = answered ? (isCorrect ? 'correct-q' : 'incorrect-q') : '';
+                html += `<div class="question-block ${blockClass}" id="rq-${state.currentReading}-${qi}">`;
+                html += `<p class="question-text">${qi + 1}. ${q.q}</p>`;
+                q.opts.forEach((opt, oi) => {
+                    let btnClass = 'option-btn';
+                    if (answered) {
+                        if (oi === ans.correct && oi === ans.chosen) btnClass +=
+                            ' chosen-correct';
+                        else if (oi === ans.chosen && oi !== ans.correct) btnClass +=
+                            ' chosen-wrong';
+                        else if (oi === ans.correct) btnClass += ' show-correct';
+                    }
+                    html +=
+                        `<button class="${btnClass}" ${answered ? 'disabled' : ''} onclick="answerReading(${state.currentReading}, ${qi}, ${oi})">${String.fromCharCode(97+oi)}) ${opt}</button>`;
+                });
+                if (answered) {
+                    html +=
+                        `<div class="explanation show ${isCorrect ? 'correct-exp' : 'incorrect-exp'}">${isCorrect ? '✅ Correct!' : '❌ Incorrect. The correct answer is highlighted.'}</div>`;
+                }
+                html += `</div>`;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+            updateReadingDashboard();
+        }
+
+        function answerReading(rIdx, qIdx, chosen) {
+            if (!state.readingAnswers[rIdx]) state.readingAnswers[rIdx] = {};
+            const correct = readingTexts[rIdx].questions[qIdx].correct;
+            state.readingAnswers[rIdx][qIdx] = { chosen, correct };
+            saveState();
+            renderReading();
+            checkAllSectionsCompleted();
+        }
+
+        function updateReadingDashboard() {
+            let totalCorrect = 0;
+            let totalAnswered = 0;
+            let totalQ = 0;
+            readingTexts.forEach((r, rIdx) => {
+                r.questions.forEach((q, qIdx) => {
+                    totalQ++;
+                    const ans = state.readingAnswers[rIdx]?.[qIdx];
+                    if (ans !== undefined) {
+                        totalAnswered++;
+                        if (ans.chosen === ans.correct) totalCorrect++;
+                    }
+                });
+            });
+            document.getElementById('readingScore').textContent = totalCorrect;
+            document.getElementById('readingDone').textContent = totalAnswered;
+            document.getElementById('readingTotal').textContent = totalQ;
+            document.getElementById('readingProgressBar').style.width = totalQ > 0 ? (totalAnswered / totalQ *
+                100) + '%' : '0%';
+            // Track completion
+            readingTexts.forEach((r, rIdx) => {
+                let allAnswered = true;
+                r.questions.forEach((q, qIdx) => {
+                    if (state.readingAnswers[rIdx]?.[qIdx] === undefined) allAnswered = false;
+                });
+                state.readingFinished[rIdx] = allAnswered && r.questions.length > 0;
+            });
+            state.allReadingDone = state.readingFinished.every(f => f);
+            saveState();
+        }
+
+        function resetReading() {
+            state.readingAnswers = {};
+            state.readingFinished = [false, false, false];
+            state.allReadingDone = false;
+            saveState();
+            renderReading();
+        }
+
+        // ============ SPEAKING TAB ============
+        function renderSpeaking() {
+            const listDiv = document.getElementById('allSpeakingList');
+            let html = '';
+            speakingQuestions.forEach((sq, i) => {
+                html +=
+                    `<div style="padding:0.5rem;border-bottom:1px solid #e2e8f0;cursor:pointer;" onclick="selectSpeakingQuestion(${i})">${i+1}. ${sq.q}</div>`;
+            });
+            listDiv.innerHTML = html;
+            // Show current if any
+            const card = document.getElementById('speakingCard');
+            if (card.style.display === 'none' && speakingQuestions.length > 0) {
+                selectSpeakingQuestion(0);
+            }
+        }
+
+        function selectSpeakingQuestion(index) {
+            const sq = speakingQuestions[index];
+            document.getElementById('speakingCard').style.display = 'block';
+            document.getElementById('speakingQuestionText').innerHTML =
+                `<i class="fa-solid fa-comment-dots"></i> ${sq.q}`;
+            const vocabGrid = document.getElementById('speakingVocabGrid');
+            vocabGrid.innerHTML = sq.vocab.map(v => `<span class="vocab-card">${v}</span>`).join('');
+            document.getElementById('sampleAnswerBox').style.display = 'none';
+            document.getElementById('sampleAnswerBox').textContent = sq.sample;
+            document.getElementById('speakingCard').dataset.currentIndex = index;
+        }
+
+        function randomSpeakingQuestion() {
+            const idx = Math.floor(Math.random() * speakingQuestions.length);
+            selectSpeakingQuestion(idx);
+        }
+
+        function revealSampleAnswer() {
+            const box = document.getElementById('sampleAnswerBox');
+            box.style.display = 'block';
+            const idx = parseInt(document.getElementById('speakingCard').dataset.currentIndex || 0);
+            box.textContent = '💬 ' + speakingQuestions[idx].sample;
+        }
+
+        function startTimer(seconds) {
+            stopTimer();
+            state.speakingTimerSeconds = seconds;
+            const display = document.getElementById('speakingTimer');
+            display.textContent = formatTime(seconds);
+            display.classList.remove('warning');
+            state.speakingTimerInterval = setInterval(() => {
+                state.speakingTimerSeconds--;
+                display.textContent = formatTime(state.speakingTimerSeconds);
+                if (state.speakingTimerSeconds <= 10) display.classList.add('warning');
+                if (state.speakingTimerSeconds <= 0) {
+                    stopTimer();
+                    display.textContent = 'Time\'s up! ⏰';
+                    display.classList.remove('warning');
+                }
+            }, 1000);
+            saveState();
+        }
+
+        function stopTimer() {
+            if (state.speakingTimerInterval) {
+                clearInterval(state.speakingTimerInterval);
+                state.speakingTimerInterval = null;
+            }
+            const display = document.getElementById('speakingTimer');
+            if (display.textContent.includes('up')) return;
+            display.textContent = '--';
+            display.classList.remove('warning');
+            saveState();
+        }
+
+        function formatTime(s) { const m = Math.floor(s / 60);
+            const sec = s % 60; return `${m}:${sec.toString().padStart(2,'0')}`; }
+
+        // ============ NOTES TAB ============
+        function renderNotes() {
+            const mistakesDiv = document.getElementById('mistakesList');
+            if (mistakesDiv.innerHTML === '') {
+                let html = '';
+                commonMistakes.forEach(m => {
+                    html += `<div class="mistake-row">
+              <span class="mistake-bad">❌ ${m.bad}</span>
+              <span class="mistake-good">✅ ${m.good}</span>
+            </div>`;
+                });
+                mistakesDiv.innerHTML = html;
+            }
+        }
+
+        // ============ CONFETTI ============
+        function launchConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4',
+            '#f97316'];
+            for (let i = 0; i < 120; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.top = -(Math.random() * 60 + 20) + 'px';
+                piece.style.width = (Math.random() * 10 + 5) + 'px';
+                piece.style.height = (Math.random() * 14 + 6) + 'px';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                piece.style.animationDelay = Math.random() * 0.8 + 's';
+                container.appendChild(piece);
+                setTimeout(() => piece.remove(), 3500);
+            }
+        }
+
+        // ============ CERTIFICATE ============
+        function checkAllSectionsCompleted() {
+            const grammarDone = allGrammarQuestionsAnswered();
+            const readingDone = state.readingFinished.every(f => f);
+            const allDone = grammarDone && readingDone && !state.certificateShown;
+            if (allDone && grammarDone && readingDone) {
+                state.certificateShown = true;
+                saveState();
+                setTimeout(() => {
+                    document.getElementById('certificateModal').style.display = 'flex';
+                    launchConfetti();
+                }, 800);
+            }
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificateModal').style.display = 'none';
+        }
+
+        // ============ INITIALIZATION ============
+        function init() {
+            loadState();
+            renderGrammar();
+            renderReading();
+            renderSpeaking();
+            renderNotes();
+            updateGrammarDashboard();
+            updateReadingDashboard();
+            // Set initial exercise button states
+            const exBtns = document.querySelectorAll('#tab-grammar .card:nth-child(2) .btn');
+            if (exBtns.length > 0) {
+                exBtns.forEach((b, i) => {
+                    b.className = i === state.currentExercise ? 'btn btn-sm btn-primary' :
+                        'btn btn-sm btn-outline';
+                });
+            }
+            const rBtns = document.querySelectorAll('#tab-reading > div:nth-child(2) .btn');
+            if (rBtns.length > 0) {
+                rBtns.forEach((b, i) => {
+                    b.className = i === state.currentReading ? 'btn btn-sm btn-primary' :
+                        'btn btn-sm btn-outline';
+                });
+            }
+            document.getElementById('grammarFinishBtn').style.display = allGrammarQuestionsAnswered() ?
+                'inline-block' : 'none';
+        }
+
+        // Global functions for onclick handlers
+        window.answerGrammar = answerGrammar;
+        window.answerReading = answerReading;
+        window.switchExercise = switchExercise;
+        window.switchReading = switchReading;
+        window.resetGrammar = resetGrammar;
+        window.resetReading = resetReading;
+        window.finishGrammar = finishGrammar;
+        window.randomSpeakingQuestion = randomSpeakingQuestion;
+        window.selectSpeakingQuestion = selectSpeakingQuestion;
+        window.revealSampleAnswer = revealSampleAnswer;
+        window.startTimer = startTimer;
+        window.stopTimer = stopTimer;
+        window.closeCertificate = closeCertificate;
+
+        init();
+        console.log('🎯 PET B1 Present Perfect Master Practice - Ready!');
+        console.log('📊 Grammar questions loaded:', grammarExercises.reduce((s, e) => s + e.questions.length, 0));
+        console.log('📖 Reading texts loaded:', readingTexts.length);
+        console.log('🗣 Speaking questions loaded:', speakingQuestions.length);
+    </script>
+</body>
+</html>
